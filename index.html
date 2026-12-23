@@ -1445,15 +1445,22 @@
   }
   function acUrl(u){if(window.__acUrlTest){window.__acUrlTest(u);return;}location.href=u;}
   function saatYaz(iso){try{return new Date(iso).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}}
+  /* ✓ işareti yalnız WhatsApp gerçekten açılınca (uygulama arka plana geçince) konur */
+  var waBekleyen=null;
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){
+      if(waBekleyen&&Date.now()<waBekleyen.son){var f=waBekleyen.f;waBekleyen=null;f.rec.wa=new Date().toISOString();saveDay(f.key);}
+    }else{render();if($('sheetMesaj').classList.contains('open'))renderMesaj();}
+  });
   function waGonder(id){
     var f=findRec(id);if(!f||f.key===BK)return;
     var tel=telUluslararasi(f.rec.tel);
     if(!tel){toast('Telefon numarası eksik');return;}
-    f.rec.wa=new Date().toISOString();saveDay(f.key);render();
-    if($('sheetMesaj').classList.contains('open'))renderMesaj();
+    waBekleyen={f:f,son:Date.now()+6000};
     var t=encodeURIComponent(waMetni(f.rec,f.key)),ua=navigator.userAgent||'';
     var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    if(ios){acUrl('whatsapp-business://send?phone='+tel+'&text='+t);return;}
+    /* iPhone'da WhatsApp Business'ın kendi adresi whatsapp-smb:// */
+    if(ios){acUrl('whatsapp-smb://send?phone='+tel+'&text='+t);return;}
     if(/Android/i.test(ua)){acUrl('intent://send?phone='+tel+'&text='+t+'#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end');return;}
     window.open('https://web.whatsapp.com/send?phone='+tel+'&text='+t,'_blank','noopener');
   }
@@ -1479,7 +1486,6 @@
   $('mListe').onclick=function(e){var b=e.target.closest('[data-mgonder]');if(b)waGonder(+b.getAttribute('data-mgonder'));};
   $('mSirada').onclick=function(){var p=siradaki();if(p)waGonder(p.id);};
   $('mKapat').onclick=closeSheets;
-  document.addEventListener('visibilitychange',function(){if(!document.hidden&&$('sheetMesaj').classList.contains('open'))renderMesaj();});
 
   /* ---- arşivde aç: hastanın adı arşivin aramasına gider (adres çubuğunda kalmaz) ---- */
   function arsivAc(id){
