@@ -160,7 +160,7 @@
   .cald .cnt{position:absolute;right:3px;top:3px;background:var(--genel);color:#fff;border-radius:999px;font-size:10px;font-weight:800;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 3px}
   .cald.sel .cnt{background:#fff;color:var(--teal)}
   #sheetCal .btns{margin-top:14px}
-  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(16px);background:#152026;color:#fff;padding:9px 14px;border-radius:999px;font-size:13.5px;opacity:0;transition:.2s;z-index:110;pointer-events:none;white-space:nowrap}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(16px);background:#152026;color:#fff;padding:9px 16px;border-radius:18px;font-size:13.5px;line-height:1.35;opacity:0;transition:.2s;z-index:110;pointer-events:none;width:max-content;max-width:min(440px,calc(100vw - 32px));text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%)}
 
   /* ---- giriş ekranı ---- */
@@ -176,13 +176,65 @@
   .btn.goog{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line) inset}
   .lg-err{color:var(--danger);font-size:13px;text-align:center;min-height:18px}
 
+  /* ---- kapalı gün ---- */
+  .gunbanner{margin:10px 10px 0;background:var(--danger-bg);color:var(--danger);border-radius:12px;padding:10px 10px 10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 0 0 1px rgba(179,38,30,.18)}
+  .gunbanner svg{width:20px;height:20px;flex:0 0 auto}
+  .gunbanner .tx{flex:1;min-width:0;line-height:1.3}
+  .gunbanner .tx b{display:block;font-size:14.5px}
+  .gunbanner .tx span{font-size:13.5px;color:var(--ink)}
+  .gunbanner button{border:0;border-radius:9px;background:#fff;color:var(--danger);font-weight:700;padding:8px 12px;font-size:13px;flex:0 0 auto}
+  .gunalt{padding:16px 10px 0;text-align:center}
+  .kapatbtn{border:1px dashed #B9C4C1;background:transparent;color:var(--muted);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .kapatbtn svg{width:15px;height:15px}
+  .kapatbtn:active{background:#E8EDEC}
+  .kapuyari{display:none;margin-top:6px;background:var(--danger-bg);color:var(--danger);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;line-height:1.35}
+  .kapuyari.show{display:block}
+  .kapuyari svg{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+  .hizli{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
+  .hizli button{border:1px solid var(--line);background:#FBFCFC;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink)}
+  .hizli button:active{background:var(--teal-soft)}
+  .btn.pri.uyari{background:var(--danger)}
+  .cald.kapali{background:repeating-linear-gradient(135deg,#FBE9E7 0 6px,#F5D6D2 6px 12px);color:var(--danger)}
+  .cald.kapali .dn{font-weight:800}
+  .cald.kapali::after{content:'';position:absolute;left:50%;bottom:5px;width:14px;height:3px;border-radius:2px;background:var(--danger);transform:translateX(-50%)}
+  .cald.kapali.sel{background:var(--danger);color:#fff}
+  .cald.kapali.sel::after{background:#fff}
+  .calleg{margin-top:10px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .calleg i{width:16px;height:16px;border-radius:5px;background:repeating-linear-gradient(135deg,#FBE9E7 0 4px,#F5D6D2 4px 8px);box-shadow:inset 0 0 0 1px rgba(179,38,30,.25)}
+  .daychip.kapali{box-shadow:inset 0 0 0 1.5px #F4A79F}
+  /* ---- arama ---- */
+  #sheetAra{height:88vh;padding-top:0}
+  .arahdr{position:sticky;top:0;z-index:2;background:#fff;padding:8px 0 6px;margin:0 0 2px}
+  .arakutu{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+  .arakutu input{flex:1;min-width:0;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FBFCFC;-webkit-appearance:none;appearance:none}
+  .arakutu input:focus{outline:2px solid var(--teal-2);border-color:transparent}
+  .arakutu .btn{flex:0 0 auto;padding:12px 14px}
+  .arasay{font-size:12.5px;color:var(--muted);margin:0 2px;min-height:16px}
+  .arabaslik{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;margin:14px 2px 4px}
+  .arasatir{display:flex;gap:12px;width:100%;text-align:left;border:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 4px;align-items:flex-start;color:var(--ink)}
+  .arasatir:active{background:var(--teal-soft)}
+  .aratar{flex:0 0 54px;border-radius:10px;background:var(--teal-soft);color:var(--teal);text-align:center;padding:6px 0;line-height:1.1}
+  .aratar b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+  .aratar span{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.2px}
+  .aratar.gecmis{background:#EEF1F0;color:var(--muted)}
+  .aratar.kapali{background:var(--danger-bg);color:var(--danger)}
+  .arabilgi{min-width:0;flex:1}
+  .arabilgi b{font-size:15px}
+  .arabilgi .tc{font-size:12px;color:var(--muted);font-weight:500;margin-left:6px;font-variant-numeric:tabular-nums}
+  .arabilgi .s{font-size:13px;color:var(--muted);margin-top:2px}
+  .arabos{padding:28px 8px;text-align:center;color:var(--muted);font-size:14px}
+  .card.flash{animation:parla 1.8s ease}
+  @keyframes parla{0%,45%{background:#FFF3C4}100%{background:#fff}}
+  table.t tr.flash td{animation:parlatd 1.8s ease}
+  @keyframes parlatd{0%,45%{background:#FFF3C4}100%{background:transparent}}
+
   @media (max-width:360px){ .brand span{display:none} .l3{gap:8px} }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 
   @media print{
     @page{size:A4 landscape;margin:10mm 12mm}
     html,body{background:#fff}
-    .hdr,.fab,.list,.foot,.toast,.scrim,.sheet,.login,.noprint{display:none!important}
+    .hdr,.fab,.list,.foot,.toast,.scrim,.sheet,.login,.noprint,.gunbanner,.gunalt{display:none!important}
     .app{padding:0;max-width:none}
     #tblwrap{display:block!important;padding:0}
     .paper{box-shadow:none;border-radius:0;padding:0;overflow:visible}
@@ -220,6 +272,7 @@
     <div class="hdr-top">
       <div class="brand"><b>Ameliyat Listem</b><span id="brandSub">Doç. Dr. Hidayet Şener · Göz Hastalıkları</span></div>
       <div class="tools">
+        <button class="iconbtn" id="btnAra" title="Ara (isim, TC, cerrahi…)" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="M20 20l-3.8-3.8"/></svg></button>
         <button class="iconbtn" id="btnView" title="Tablo görünümü" aria-label="Tablo görünümü">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>
         </button>
@@ -241,8 +294,10 @@
   </header>
 
   <main>
+    <div id="gunBanner" class="noprint"></div>
     <div class="list" id="list"></div>
     <div class="tblwrap" id="tblwrap" style="display:none"></div>
+    <div id="gunAlt" class="gunalt noprint"></div>
   </main>
   <div class="foot">Karta dokunarak düzenleyin; silme düzenleme ekranındadır.<br>Kayıtlar hesabınıza bağlı bulutta saklanır; internet yokken de çalışır, bağlanınca eşitler.</div>
 </div>
@@ -254,7 +309,7 @@
 <div class="sheet" id="sheetForm" role="dialog" aria-modal="true" aria-labelledby="fTitle">
   <div class="grab"></div>
   <h3 id="fTitle">Hasta ekle</h3>
-  <div class="f"><label for="fDate">Ameliyat tarihi</label><input type="date" id="fDate"></div>
+  <div class="f"><label for="fDate">Ameliyat tarihi</label><input type="date" id="fDate"><div class="kapuyari" id="fDateWarn" role="alert"></div></div>
   <div class="f"><label for="fAd">Adı soyadı</label><input id="fAd" autocomplete="off" placeholder="Adı Soyadı"><div class="sug" id="sugAd"></div></div>
   <div class="row2">
     <div class="f"><label for="fTc">TC kimlik no</label><input id="fTc" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="11 hane"><div class="sug" id="sugTc"></div></div>
@@ -325,6 +380,7 @@
   </div>
   <div class="cal7 wd"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
   <div class="cal7" id="calGrid"></div>
+  <div class="calleg" id="calLeg" style="display:none"><i></i>Kapalı gün (randevu verilmez)</div>
   <div class="btns">
     <button class="btn sec" id="calToday" type="button">Bugüne dön</button>
     <button class="btn pri" id="calClose" type="button">Kapat</button>
@@ -354,6 +410,33 @@
   </div>
   <p class="hint" id="hesapBilgi" style="margin-top:16px"></p>
   <button class="btn sec" id="btnCikis" type="button" style="width:100%">Çıkış yap</button>
+</div>
+
+<div class="sheet" id="sheetKapat" role="dialog" aria-modal="true" aria-labelledby="kTitle">
+  <div class="grab"></div>
+  <h3 id="kTitle">Günü kapat</h3>
+  <p class="hint">Kapalı günde hasta eklerken uyarı çıkar; var olan kayıtlara dokunulmaz.</p>
+  <div class="row2">
+    <div class="f"><label for="kBas">Gün</label><input type="date" id="kBas"></div>
+    <div class="f"><label for="kBit">Bitiş · birden çok gün için</label><input type="date" id="kBit"></div>
+  </div>
+  <div class="f"><label for="kNeden">Neden</label><input id="kNeden" autocomplete="off" placeholder="örn. Kongre, yıllık izin, resmi tatil"></div>
+  <div class="hizli" id="kHizli"><button type="button">Kongre</button><button type="button">Yıllık izin</button><button type="button">Resmi tatil</button><button type="button">Nöbet</button><button type="button">Ameliyathane kapalı</button></div>
+  <div class="kapuyari" id="kUyari"></div>
+  <div class="btns" style="margin-top:14px">
+    <button class="btn dan" id="kAc" type="button" style="display:none">Günü aç</button>
+    <button class="btn sec" id="kVazgec" type="button">Vazgeç</button>
+    <button class="btn pri" id="kKaydet" type="button">Günü kapat</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheetAra" role="dialog" aria-modal="true" aria-label="Ara">
+  <div class="arahdr">
+    <div class="grab"></div>
+    <div class="arakutu"><input type="search" id="araQ" placeholder="İsim, TC, telefon, tanı, cerrahi…" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Arama"><button class="btn sec" id="araKapat" type="button">Kapat</button></div>
+    <div class="arasay" id="araSay"></div>
+  </div>
+  <div id="araSonuc"></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -398,6 +481,11 @@
   var UID=null;
 
   function gunlerCol(){return db.collection('users').doc(UID).collection('gunler');}
+  /* kapalı günler: users/{uid}/kapali/{YYYY-MM-DD} = {neden, grup}; hasta günlerinden ayrı tutulur */
+  function kapaliCol(){return db.collection('users').doc(UID).collection('kapali');}
+  var KAPALI={},unsubKapali=null;
+  function kapaliMi(k){return Object.prototype.hasOwnProperty.call(KAPALI,k);}
+  function kapNeden(k){return kapaliMi(k)?(KAPALI[k].neden||''):'';}
   function metaRef(){return db.collection('users').doc(UID).collection('meta').doc('ayarlar');}
   var BASE={},unsubDays=null,repaired=false;
   function clone(a){return JSON.parse(JSON.stringify(a||[]));}
@@ -446,6 +534,13 @@
       }
       applyUnvan();render();
     }).catch(function(){});
+    if(unsubKapali){unsubKapali();unsubKapali=null;}
+    KAPALI={};
+    unsubKapali=kapaliCol().onSnapshot(function(snap){
+      var m={};snap.forEach(function(d){var x=d.data()||{};m[d.id]={neden:x.neden||'',grup:x.grup||''};});
+      KAPALI=m;render();
+      if($('sheetCal').classList.contains('open'))renderCal();
+    },function(){});
     unsubDays=gunlerCol().onSnapshot(function(snap){
       snap.docChanges().forEach(function(c){
         var k=c.doc.id;
@@ -514,7 +609,7 @@
   document.getElementById('lgPass').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('btnGiris').click();});
   auth.onAuthStateChanged(function(u){
     if(u){UID=u.uid;document.getElementById('login').classList.remove('show');loadAll();}
-    else{UID=null;if(unsubDays){unsubDays();unsubDays=null;}S.data={};BASE={};document.getElementById('login').classList.add('show');render();}
+    else{UID=null;if(unsubDays){unsubDays();unsubDays=null;}if(unsubKapali){unsubKapali();unsubKapali=null;}KAPALI={};S.data={};BASE={};document.getElementById('login').classList.add('show');render();}
   });
 
   function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -527,6 +622,7 @@
   function fmtLong(d){return d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});}
   function fmtDay(d){return d.toLocaleDateString('tr-TR',{weekday:'long'});}
   function fmtChip(d){return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'});}
+  function bugun(){var t=new Date();t.setHours(0,0,0,0);return t;}
   function isToday(d){var t=new Date();t.setHours(0,0,0,0);return dk(d)===dk(t);}
   function cerText(p){return p.cer+(p.cer2?' & '+p.cer2:'');}
   function adText(p){return p.ad+(p.yas?(' ('+p.yas+(/^\d+$/.test(p.yas)?' y':'')+')'):'');}
@@ -541,16 +637,21 @@
   }
   var UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';
   var DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   var PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20l-5 1 1-5L17 3z"/></svg>';
 
   function render(){
-    var L=dayList(S.date);
+    var L=dayList(S.date),gk=dk(S.date),kap=kapaliMi(gk);
     $('dateLabel').innerHTML=esc(fmtLong(S.date))
-      +'<small>'+esc(fmtDay(S.date))+(isToday(S.date)?' · Bugün':'')+(L.length?' · '+L.length+' hasta':'')+'</small>';
-    $('datePick').value=dk(S.date);
+      +'<small>'+esc(fmtDay(S.date))+(isToday(S.date)?' · Bugün':'')+(kap?' · Kapalı':'')+(L.length?' · '+L.length+' hasta':'')+'</small>';
+    $('datePick').value=gk;
     renderChips();
+    $('gunBanner').innerHTML=kap?('<div class="gunbanner">'+LOCK+'<div class="tx"><b>Bu gün kapalı</b><span>'+esc(kapNeden(gk)||'Neden yazılmamış')+'</span></div>'
+      +'<button type="button" id="btnGunDuzenle">Düzenle</button></div>'):'';
+    $('gunAlt').innerHTML=(kap||!UID||gk<dk(bugun()))?'':'<button type="button" class="kapatbtn" id="btnGunKapat">'+LOCK+'Bu günü kapat</button>';
     $('list').innerHTML=L.length?L.map(function(p,i){return card(p,i,L.length);}).join('')
-      :'<div class="empty"><b>Bu tarihte hasta yok.</b>Eklemek için sağ alttaki <b>Hasta ekle</b> düğmesine dokunun.</div>';
+      :(kap?'<div class="empty"><b>Bu gün kapalı.</b>Randevu verilmiyor.</div>'
+           :'<div class="empty"><b>Bu tarihte hasta yok.</b>Eklemek için sağ alttaki <b>Hasta ekle</b> düğmesine dokunun.</div>');
     $('tblwrap').innerHTML=tableHTML(L);
     var tbl=S.view==='table';
     $('list').style.display=tbl?'none':'';
@@ -563,7 +664,7 @@
     var keys=Object.keys(S.data).filter(function(k){return S.data[k].length&&k>=tk;}).sort();
     $('chips').innerHTML=keys.map(function(k){
       var d=fromKey(k);
-      return '<button class="daychip'+(k===cur?' on':'')+'" data-k="'+k+'">'+esc(fmtChip(d))+' '+esc(d.toLocaleDateString('tr-TR',{weekday:'short'}))+'<span class="n">· '+S.data[k].length+'</span></button>';
+      return '<button class="daychip'+(k===cur?' on':'')+(kapaliMi(k)?' kapali':'')+'" data-k="'+k+'">'+esc(fmtChip(d))+' '+esc(d.toLocaleDateString('tr-TR',{weekday:'short'}))+'<span class="n">· '+S.data[k].length+'</span></button>';
     }).join('');
     $('chips').style.display=keys.length?'':'none';
   }
@@ -591,7 +692,7 @@
     var cols='<tr><th class="c">No</th><th>Adı Soyadı</th><th>TC Kimlik No</th><th>Telefon</th><th class="c">Göz</th><th>Tanı</th><th>Cerrahi</th><th>Anestezi</th><th>Asistan</th></tr>';
     var rows=L.length?L.map(function(p,i){
       var iol=iolText(p);
-      return '<tr><td class="c">'+(i+1)+'</td><td>'+esc(adText(p))+'</td><td>'+esc(p.tc)+'</td><td>'+esc(p.tel)+'</td><td class="c">'+esc(p.goz)+'</td><td>'+esc(p.tani)+'</td><td>'+esc(cerText(p))+(iol?'<div class="gil">GİL: '+esc(iol)+'</div>':'')+(p.not?'<div class="gil">Not: '+esc(p.not)+'</div>':'')+'</td><td>'+esc(p.an)+'</td><td>'+esc(p.asis)+'</td></tr>';
+      return '<tr data-id="'+p.id+'"><td class="c">'+(i+1)+'</td><td>'+esc(adText(p))+'</td><td>'+esc(p.tc)+'</td><td>'+esc(p.tel)+'</td><td class="c">'+esc(p.goz)+'</td><td>'+esc(p.tani)+'</td><td>'+esc(cerText(p))+(iol?'<div class="gil">GİL: '+esc(iol)+'</div>':'')+(p.not?'<div class="gil">Not: '+esc(p.not)+'</div>':'')+'</td><td>'+esc(p.an)+'</td><td>'+esc(p.asis)+'</td></tr>';
     }).join(''):'<tr><td colspan="9" class="none">Hasta yok</td></tr>';
     return '<div class="paper">'
       +'<div class="paperbar noprint"><span>Yazdırma düzeni (A4 yatay)</span><button class="btn sec sm" id="btnPrint" type="button">Yazdır / PDF</button></div>'
@@ -611,14 +712,17 @@
     var off=(first.getDay()+6)%7;
     var dim=new Date(calY,calM+1,0).getDate();
     var t=new Date();t.setHours(0,0,0,0);var tk=dk(t),sk=dk(S.date);
-    var cells=[];
+    var cells=[],anyKap=false;
     for(var b=0;b<off;b++)cells.push('<span></span>');
     for(var d=1;d<=dim;d++){
       var k=dk(new Date(calY,calM,d));
       var n=(S.data[k]||[]).length;
-      cells.push('<button type="button" class="cald'+(k===tk?' today':'')+(k===sk?' sel':'')+'" data-k="'+k+'"><span class="dn">'+d+'</span>'+(n?'<span class="cnt">'+n+'</span>':'')+'</button>');
+      var kp=kapaliMi(k);if(kp)anyKap=true;
+      cells.push('<button type="button" class="cald'+(k===tk?' today':'')+(k===sk?' sel':'')+(kp?' kapali':'')+'" data-k="'+k+'"'
+        +(kp?' title="Kapalı: '+esc(kapNeden(k))+'"':'')+'><span class="dn">'+d+'</span>'+(n?'<span class="cnt">'+n+'</span>':'')+'</button>');
     }
     $('calGrid').innerHTML=cells.join('');
+    $('calLeg').style.display=anyKap?'':'none';
   }
   $('dateLabel').onclick=openCal;
   $('calPrev').onclick=function(){calM--;if(calM<0){calM=11;calY--;}renderCal();};
@@ -652,7 +756,16 @@
     var tmp=L[i];L[i]=L[j];L[j]=tmp;render();saveDay(dk(S.date));
   }
 
-  var editId=null,fAn='Lokal',fGoz='',fTip='Monofokal',delArmed=false;
+  var editId=null,fAn='Lokal',fGoz='',fTip='Monofokal',delArmed=false,editKey=null,kapArmed=false;
+  /* kapalı gün uyarısı: tarih kapalıysa tarih alanının altında gösterilir, kaydet iki dokunuş ister */
+  function tarihUyari(){
+    var k=$('fDate').value,w=$('fDateWarn');
+    kapArmed=false;$('fSave').classList.remove('uyari');$('fSave').textContent='Kaydet';
+    if(k&&kapaliMi(k)){w.innerHTML=LOCK+'Bu gün kapalı'+(kapNeden(k)?': '+esc(kapNeden(k)):'');w.classList.add('show');}
+    else{w.classList.remove('show');w.innerHTML='';}
+  }
+  $('fDate').addEventListener('change',tarihUyari);
+  $('fDate').addEventListener('input',tarihUyari);
   function groupOpts(groups,cur,ph){
     var found=false,h='<option value="">'+(ph||'Seçin…')+'</option>';
     Object.keys(groups).forEach(function(g){
@@ -691,7 +804,7 @@
     $('fYas').value=p?(p.yas||''):'';
     fTip=(p&&p.iol&&p.iol.tip)||'Monofokal';
     $('fTitle').textContent=p?'Hastayı düzenle':'Hasta ekle';
-    $('fDate').value=f?f.key:dk(S.date);
+    $('fDate').value=f?f.key:dk(S.date);editKey=f?f.key:null;
     $('fAd').value=p?p.ad:'';$('fTc').value=p?p.tc:'';$('fTel').value=p?p.tel:'';$('fNot').value=p?(p.not||''):'';$('fUcret').value=p?(p.ucret||''):'';
     var t=groupOpts(TANI,p?p.tani:'');$('fTaniSel').innerHTML=t.html;$('fTaniOther').value=t.other;
     var c=groupOpts(CER,p?p.cer:'');$('fCerSel').innerHTML=c.html;$('fCerOther').value=c.other;
@@ -708,6 +821,7 @@
     hideSugs();
     syncIol();
     delArmed=false;$('fDel').classList.remove('armed');$('fDel').textContent='Sil';$('fDel').style.display=p?'':'none';
+    tarihUyari();
     renderSeg();openSheet('sheetForm');
     if(!p)setTimeout(function(){$('fAd').focus();},260);
   }
@@ -818,6 +932,11 @@
       if(torik&&aks&&(!/^\d+$/.test(aks)||+aks>180)){$('fAks').focus();toast('Aks 0–180° arasında olmalı');return;}
       iol={dio:$('fDio').value.trim(),tip:fTip,marka:pick('fMarka','fMarkaOther'),torik:torik,tcyl:tcyl,aks:aks};
     }
+    if((editId==null||editKey!==dstr)&&kapaliMi(dstr)&&!kapArmed){
+      kapArmed=true;$('fSave').classList.add('uyari');$('fSave').textContent='Yine de kaydet';
+      toast('Bu gün kapalı'+(kapNeden(dstr)?' ('+kapNeden(dstr)+')':'')+'. Kaydetmek için tekrar dokunun.');
+      return;
+    }
     var d=fromKey(dstr);
     var rec={ad:ad,tc:tc,tel:$('fTel').value.trim(),goz:fGoz,tani:tani,cer:cer,cer2:cer2,not:$('fNot').value.trim(),ucret:$('fUcret').value.trim(),an:fAn,yas:yas,hoca:HEKIM,asis:pick('fAsis','fAsisOther'),iol:iol};
     var msg,oldKey=null;
@@ -838,6 +957,177 @@
     if(f){S.data[f.key].splice(f.idx,1);saveDay(f.key);}
     closeSheets();render();toast('Silindi');
   };
+
+  /* ---- günü kapat / aç ---- */
+  function gunEkle(k,n){var d=fromKey(k);d.setDate(d.getDate()+n);return dk(d);}
+  function aralik(a,b){var out=[],k=a;while(k<=b&&out.length<=62){out.push(k);k=gunEkle(k,1);}return out;}
+  function kapaliKosu(k){
+    if(!kapaliMi(k))return [];
+    var g=KAPALI[k].grup,bas=k,bit=k,x;
+    if(g){
+      while(kapaliMi(x=gunEkle(bas,-1))&&KAPALI[x].grup===g)bas=x;
+      while(kapaliMi(x=gunEkle(bit,1))&&KAPALI[x].grup===g)bit=x;
+    }
+    return aralik(bas,bit);
+  }
+  var kEdit=null;
+  function kSecim(){
+    var a=$('kBas').value,b=$('kBit').value||a;
+    if(!a)return null;
+    if(b<a){var t=a;a=b;b=t;}
+    return aralik(a,b);
+  }
+  function kGuncelle(){
+    var r=kSecim()||[],n=r.length,u=$('kUyari');
+    var dolu=r.filter(function(k){return (S.data[k]||[]).length;});
+    var top=dolu.reduce(function(s,k){return s+S.data[k].length;},0);
+    if(n>62){u.textContent='En fazla 62 gün seçilebilir';u.classList.add('show');}
+    else if(top){
+      u.textContent=(n>1?'Bu aralıkta ':'Bu günde ')+top+' hasta kayıtlı'
+        +(n>1?' ('+dolu.map(function(k){return fmtChip(fromKey(k))+': '+S.data[k].length;}).join(', ')+')':'')
+        +'. Kayıtlar silinmez, yeni hasta eklerken uyarı çıkar.';
+      u.classList.add('show');
+    }else{u.textContent='';u.classList.remove('show');}
+    var acilacak=r.filter(kapaliMi).length;
+    if(!kEdit&&acilacak&&n<=62){
+      var z=r.filter(kapaliMi).map(function(k){return fmtChip(fromKey(k))+(kapNeden(k)?' ('+kapNeden(k)+')':'');}).join(', ');
+      u.textContent=(u.textContent?u.textContent+' ':'')+'Zaten kapalı: '+z+'. Nedeni yenisiyle değişir.';
+      u.classList.add('show');
+    }
+    $('kKaydet').textContent=kEdit?'Kaydet':(n>1?n+' günü kapat':'Günü kapat');
+    $('kAc').textContent=acilacak>1?acilacak+' günü aç':'Günü aç';
+  }
+  function openKapat(k){
+    var kp=kapaliMi(k);
+    kEdit=kp?kapaliKosu(k):null;
+    $('kTitle').textContent=kp?'Kapalı gün':'Günü kapat';
+    $('kBas').value=kp?kEdit[0]:k;
+    $('kBit').value=(kp&&kEdit.length>1)?kEdit[kEdit.length-1]:'';
+    $('kNeden').value=kp?kapNeden(k):'';
+    $('kAc').style.display=kp?'':'none';
+    kGuncelle();openSheet('sheetKapat');
+    if(!kp){try{$('kNeden').focus({preventScroll:true});}catch(e){}}
+  }
+  function kapaliYaz(yaz,neden,grup,sil){
+    yaz.forEach(function(k){KAPALI[k]={neden:neden,grup:grup};});
+    sil.forEach(function(k){delete KAPALI[k];});
+    if(!UID)return;
+    var b=db.batch(),col=kapaliCol();
+    yaz.forEach(function(k){b.set(col.doc(k),{neden:neden,grup:grup});});
+    sil.forEach(function(k){b.delete(col.doc(k));});
+    b.commit().catch(function(){toast('Kaydedilemedi, bağlantıyı kontrol edin');});
+  }
+  $('gunBanner').onclick=function(e){if(e.target.closest('.gunbanner'))openKapat(dk(S.date));};
+  $('gunAlt').onclick=function(e){if(e.target.closest('#btnGunKapat'))openKapat(dk(S.date));};
+  $('kBas').addEventListener('change',kGuncelle);$('kBas').addEventListener('input',kGuncelle);
+  $('kBit').addEventListener('change',kGuncelle);$('kBit').addEventListener('input',kGuncelle);
+  $('kHizli').onclick=function(e){var b=e.target.closest('button');if(b){$('kNeden').value=b.textContent;}};
+  $('kVazgec').onclick=closeSheets;
+  $('kKaydet').onclick=function(){
+    var r=kSecim();
+    if(!r){$('kBas').focus();toast('Gün seçin');return;}
+    if(r.length>62){toast('En fazla 62 gün seçilebilir');return;}
+    var neden=$('kNeden').value.trim();
+    if(!neden){$('kNeden').focus();toast('Nedeni yazın');return;}
+    var grup=(kEdit&&kEdit.length&&KAPALI[kEdit[0]]&&KAPALI[kEdit[0]].grup)||('g'+Date.now());
+    var sil=kEdit?kEdit.filter(function(k){return r.indexOf(k)<0&&kapaliMi(k);}):[];
+    var yeni=!kEdit;
+    kapaliYaz(r,neden,grup,sil);
+    closeSheets();render();
+    toast(yeni?(r.length>1?r.length+' gün kapatıldı':'Gün kapatıldı'):'Kaydedildi');
+  };
+  $('kAc').onclick=function(){
+    var r=(kSecim()||[]).filter(kapaliMi);
+    if(r.length)kapaliYaz([],'','',r);
+    closeSheets();render();
+    if(r.length)toast(r.length>1?r.length+' gün açıldı':'Gün açıldı');
+  };
+
+  /* ---- arama: tüm günlerde ad, TC, telefon, tanı, cerrahi, not, asistan ---- */
+  var TRH={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'};
+  function nrm(s){return String(s==null?'':s).toLocaleLowerCase('tr-TR').replace(/[çğıöşüâîû]/g,function(c){return TRH[c];}).replace(/\u0307/g,'');}
+  function aramaMetni(p){
+    var iol=p.iol?[p.iol.marka,p.iol.tip,p.iol.dio?p.iol.dio+' d':''].join(' '):'';
+    return nrm([p.ad,p.tc,p.tel,String(p.tel||'').replace(/\D/g,''),p.goz,p.tani,p.cer,p.cer2,p.not,p.asis,p.an,iol].join(' | '));
+  }
+  function tamamMi(h,toks){for(var i=0;i<toks.length;i++)if(h.indexOf(toks[i])<0)return false;return true;}
+  function araTarih(k,cls){
+    var d=fromKey(k),buYil=d.getFullYear()===new Date().getFullYear();
+    return '<span class="aratar'+(cls?' '+cls:'')+'"><b>'+d.getDate()+'</b><span>'+esc(d.toLocaleDateString('tr-TR',{month:'short'}))+'</span><span>'
+      +esc(buYil?d.toLocaleDateString('tr-TR',{weekday:'short'}):String(d.getFullYear()))+'</span></span>';
+  }
+  function araSatir(x,tk){
+    var p=x.p,k=x.k,cls=kapaliMi(k)?'kapali':(k<tk?'gecmis':'');
+    var s2=(p.goz?p.goz+' · ':'')+(p.tani||'')+(p.cer?' · '+cerText(p):'');
+    return '<button type="button" class="arasatir" data-k="'+k+'" data-id="'+p.id+'">'+araTarih(k,cls)
+      +'<span class="arabilgi"><b>'+esc(adText(p))+'</b>'+(p.tc?'<span class="tc">TC '+esc(p.tc)+'</span>':'')
+      +'<div class="s">'+esc(s2)+'</div>'+(p.not?'<div class="s">Not: '+esc(p.not)+'</div>':'')+'</span></button>';
+  }
+  var ARA_MAX=150;
+  function araCalis(){
+    var q=nrm($('araQ').value).trim(),toks=q.split(/\s+/).filter(Boolean),say=$('araSay'),out=$('araSonuc');
+    if(q.replace(/\s/g,'').length<2){
+      say.textContent='';
+      out.innerHTML='<div class="arabos">Ad, TC, telefon, tanı, cerrahi, not veya asistan kodu yazın.<br>Kapalı günleri görmek için “kapalı” yazın.</div>';
+      return;
+    }
+    var tk=dk(bugun()),gel=[],gec=[];
+    Object.keys(S.data).forEach(function(k){
+      (S.data[k]||[]).forEach(function(p){if(tamamMi(aramaMetni(p),toks))(k>=tk?gel:gec).push({k:k,p:p});});
+    });
+    gel.sort(function(a,b){return a.k<b.k?-1:a.k>b.k?1:0;});
+    gec.sort(function(a,b){return a.k<b.k?1:a.k>b.k?-1:0;});
+    var kk=Object.keys(KAPALI).filter(function(k){return tamamMi(nrm('kapalı gün '+KAPALI[k].neden),toks);}).sort();
+    var kos=[];
+    kk.forEach(function(k){
+      var son=kos[kos.length-1];
+      if(son&&gunEkle(son.bit,1)===k&&KAPALI[son.bit].grup===KAPALI[k].grup&&KAPALI[k].grup)son.bit=k;
+      else kos.push({bas:k,bit:k});
+    });
+    kos=kos.filter(function(x){return x.bit>=tk;}).concat(kos.filter(function(x){return x.bit<tk;}).reverse());
+    var n=gel.length+gec.length,kalan=ARA_MAX,h='';
+    function bolum(baslik,arr){
+      if(!arr.length||kalan<=0)return;
+      var a=arr.slice(0,kalan);kalan-=a.length;
+      h+='<div class="arabaslik">'+baslik+'</div>'+a.map(function(x){return araSatir(x,tk);}).join('');
+    }
+    bolum('Yaklaşan',gel);bolum('Geçmiş',gec);
+    if(kos.length){
+      h+='<div class="arabaslik">Kapalı günler</div>'+kos.map(function(x){
+        var a=fromKey(x.bas),z=fromKey(x.bit);
+        var ad=x.bas===x.bit?fmtLong(a)+' '+fmtDay(a)
+          :((a.getMonth()===z.getMonth()&&a.getFullYear()===z.getFullYear())?a.getDate()+'-'+fmtLong(z):fmtLong(a)+' - '+fmtLong(z))+' ('+aralik(x.bas,x.bit).length+' gün)';
+        return '<button type="button" class="arasatir" data-k="'+x.bas+'">'+araTarih(x.bas,'kapali')
+          +'<span class="arabilgi"><b>'+esc(KAPALI[x.bas].neden||'Kapalı gün')+'</b><div class="s">'+esc(ad)+'</div></span></button>';
+      }).join('');
+    }
+    say.textContent=(n?n+' kayıt':'')+(n&&kos.length?' · ':'')+(kos.length?kk.length+' kapalı gün':'')+(n>ARA_MAX?' · ilk '+ARA_MAX+' gösteriliyor':'');
+    out.innerHTML=h||'<div class="arabos">Sonuç yok.</div>';
+  }
+  function openAra(){
+    openSheet('sheetAra');
+    var q=$('araQ');try{q.focus({preventScroll:true});}catch(e){q.focus();}
+    q.select();araCalis();
+  }
+  function vurgula(id){
+    var el=document.querySelector((S.view==='table'?'#tblwrap tr':'#list .card')+'[data-id="'+id+'"]');
+    if(!el)return;
+    el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+    try{el.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}
+  }
+  $('btnAra').onclick=openAra;
+  $('araKapat').onclick=closeSheets;
+  $('araQ').addEventListener('input',araCalis);
+  $('araQ').addEventListener('keydown',function(e){if(e.key==='Enter')this.blur();});
+  $('araSonuc').onclick=function(e){
+    var b=e.target.closest('.arasatir');if(!b)return;
+    var id=b.getAttribute('data-id');
+    closeSheets();goTo(fromKey(b.getAttribute('data-k')));
+    if(id)setTimeout(function(){vurgula(+id);},60);
+  };
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();openAra();}
+  });
 
   function openSettings(){
     $('sUnvan').value=HEKIM;
