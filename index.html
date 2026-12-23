@@ -1445,8 +1445,10 @@
   }
   function acUrl(u){if(window.__acUrlTest){window.__acUrlTest(u);return;}location.href=u;}
   function saatYaz(iso){try{return new Date(iso).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}}
-  /* ✓ işareti yalnız WhatsApp gerçekten açılınca (uygulama arka plana geçince) konur */
+  /* ✓ işareti yalnız WhatsApp gerçekten açılınca (uygulama arka plana geçince) konur.
+     iPhone "açılsın mı?" diye sorarsa bekler; uygulamada başka yere dokunulursa ya da 60 sn geçerse vazgeçer. */
   var waBekleyen=null;
+  document.addEventListener('pointerdown',function(){waBekleyen=null;},true);
   document.addEventListener('visibilitychange',function(){
     if(document.hidden){
       if(waBekleyen&&Date.now()<waBekleyen.son){var f=waBekleyen.f;waBekleyen=null;f.rec.wa=new Date().toISOString();saveDay(f.key);}
@@ -1456,7 +1458,7 @@
     var f=findRec(id);if(!f||f.key===BK)return;
     var tel=telUluslararasi(f.rec.tel);
     if(!tel){toast('Telefon numarası eksik');return;}
-    waBekleyen={f:f,son:Date.now()+6000};
+    waBekleyen={f:f,son:Date.now()+60000};
     var t=encodeURIComponent(waMetni(f.rec,f.key)),ua=navigator.userAgent||'';
     var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     /* iPhone'da WhatsApp Business'ın kendi adresi whatsapp-smb:// */
