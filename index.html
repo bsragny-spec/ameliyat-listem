@@ -193,7 +193,7 @@
   .hizli{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 12px}
   .hizli button{border:1px solid var(--line);background:#FBFCFC;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink)}
   .hizli button:active{background:var(--teal-soft)}
-  .btn.pri.uyari{background:var(--danger)}
+  .btn.pri:disabled{background:#B9C4C2;color:#fff;cursor:not-allowed}
   .cald.kapali{background:repeating-linear-gradient(135deg,#FBE9E7 0 6px,#F5D6D2 6px 12px);color:var(--danger)}
   .cald.kapali .dn{font-weight:800}
   .cald.kapali::after{content:'';position:absolute;left:50%;bottom:5px;width:14px;height:3px;border-radius:2px;background:var(--danger);transform:translateX(-50%)}
@@ -415,7 +415,7 @@
 <div class="sheet" id="sheetKapat" role="dialog" aria-modal="true" aria-labelledby="kTitle">
   <div class="grab"></div>
   <h3 id="kTitle">Günü kapat</h3>
-  <p class="hint">Kapalı günde hasta eklerken uyarı çıkar; var olan kayıtlara dokunulmaz.</p>
+  <p class="hint">Kapalı güne hasta eklenemez; var olan kayıtlara dokunulmaz.</p>
   <div class="row2">
     <div class="f"><label for="kBas">Gün</label><input type="date" id="kBas"></div>
     <div class="f"><label for="kBit">Bitiş · birden çok gün için</label><input type="date" id="kBit"></div>
@@ -756,13 +756,16 @@
     var tmp=L[i];L[i]=L[j];L[j]=tmp;render();saveDay(dk(S.date));
   }
 
-  var editId=null,fAn='Lokal',fGoz='',fTip='Monofokal',delArmed=false,editKey=null,kapArmed=false;
-  /* kapalı gün uyarısı: tarih kapalıysa tarih alanının altında gösterilir, kaydet iki dokunuş ister */
+  var editId=null,fAn='Lokal',fGoz='',fTip='Monofokal',delArmed=false,editKey=null;
+  /* kapalı gün: yeni hasta eklenemez, başka günden taşınamaz; o günde zaten kayıtlı hasta düzenlenebilir */
+  function kapaliEngel(k){return !!k&&kapaliMi(k)&&(editId==null||editKey!==k);}
   function tarihUyari(){
-    var k=$('fDate').value,w=$('fDateWarn');
-    kapArmed=false;$('fSave').classList.remove('uyari');$('fSave').textContent='Kaydet';
-    if(k&&kapaliMi(k)){w.innerHTML=LOCK+'Bu gün kapalı'+(kapNeden(k)?': '+esc(kapNeden(k)):'');w.classList.add('show');}
-    else{w.classList.remove('show');w.innerHTML='';}
+    var k=$('fDate').value,w=$('fDateWarn'),engel=kapaliEngel(k);
+    $('fSave').disabled=engel;$('fSave').textContent=engel?'Gün kapalı':'Kaydet';
+    if(k&&kapaliMi(k)){
+      w.innerHTML=LOCK+'Bu gün kapalı'+(kapNeden(k)?': '+esc(kapNeden(k)):'')+(engel?'. Bu güne hasta eklenemez, başka bir tarih seçin.':'');
+      w.classList.add('show');
+    }else{w.classList.remove('show');w.innerHTML='';}
   }
   $('fDate').addEventListener('change',tarihUyari);
   $('fDate').addEventListener('input',tarihUyari);
@@ -932,9 +935,9 @@
       if(torik&&aks&&(!/^\d+$/.test(aks)||+aks>180)){$('fAks').focus();toast('Aks 0–180° arasında olmalı');return;}
       iol={dio:$('fDio').value.trim(),tip:fTip,marka:pick('fMarka','fMarkaOther'),torik:torik,tcyl:tcyl,aks:aks};
     }
-    if((editId==null||editKey!==dstr)&&kapaliMi(dstr)&&!kapArmed){
-      kapArmed=true;$('fSave').classList.add('uyari');$('fSave').textContent='Yine de kaydet';
-      toast('Bu gün kapalı'+(kapNeden(dstr)?' ('+kapNeden(dstr)+')':'')+'. Kaydetmek için tekrar dokunun.');
+    if(kapaliEngel(dstr)){
+      tarihUyari();
+      toast('Bu gün kapalı'+(kapNeden(dstr)?' ('+kapNeden(dstr)+')':'')+'. Hasta eklenemez.');
       return;
     }
     var d=fromKey(dstr);
@@ -985,7 +988,7 @@
     else if(top){
       u.textContent=(n>1?'Bu aralıkta ':'Bu günde ')+top+' hasta kayıtlı'
         +(n>1?' ('+dolu.map(function(k){return fmtChip(fromKey(k))+': '+S.data[k].length;}).join(', ')+')':'')
-        +'. Kayıtlar silinmez, yeni hasta eklerken uyarı çıkar.';
+        +'. Kayıtlar silinmez; yeni hasta eklenemez.';
       u.classList.add('show');
     }else{u.textContent='';u.classList.remove('show');}
     var acilacak=r.filter(kapaliMi).length;
